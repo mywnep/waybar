@@ -1,0 +1,93 @@
+* {
+  font-family: sans-serif;
+  font-size: 16px;
+  min-height: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+window#waybar {
+  background: #faf4ed;
+  color: #575279;
+}
+
+#workspaces button {
+  margin: 0;
+  padding: 0 4px 0 10px;
+  background: #f2e9e1;
+  border: 1px solid #dfdad9;
+  color: #433e60;
+  transition: none;
+}
+#workspaces button.empty { color: #706a80; }
+#workspaces button:hover { background: #dfdad9; color: #433e60; }
+#workspaces button.active {
+  background: #286983;
+  border-color: #286983;
+  color: #ffffff;
+}
+#workspaces button.urgent { background: #963e59; color: #ffffff; }
+
+#window, #mpris, #tray, #bluetooth, #pulseaudio, #backlight, #clock, #custom-notification {
+  padding: 0 10px;
+}
+#bluetooth, #mpris, #pulseaudio, #backlight, #clock, #custom-notification {
+  border-left: 1px solid #d5cecc;
+  margin: 4px 0;
+}
+/* Reserve 16px for the icon and 6px before the label. */
+#bluetooth, #mpris, #pulseaudio, #backlight, #custom-notification {
+  background-repeat: no-repeat;
+  background-position: 10px center;
+  background-size: 16px 16px;
+  padding-left: 32px;
+}
+#bluetooth, #custom-notification, #pulseaudio.muted {
+  min-width: 16px;
+  padding-left: 10px;
+}
+#bluetooth { background-image: -gtk-icontheme("bluetooth-symbolic"); }
+#bluetooth.connected {
+  background-image: -gtk-icontheme("bluetooth-active-symbolic");
+  color: #286983;
+  padding-left: 32px;
+  min-width: 0;
+}
+#bluetooth.off, #bluetooth.disabled, #bluetooth.no-controller {
+  background-image: -gtk-icontheme("bluetooth-disabled-symbolic");
+  color: #706a80;
+}
+#mpris {
+  background-image: -gtk-icontheme("audio-x-generic-symbolic");
+  padding-right: 8px;
+}
+#mpris.paused {
+  background-image: -gtk-icontheme("media-playback-pause-symbolic");
+  color: #706a80;
+}
+#pulseaudio { background-image: -gtk-icontheme("audio-volume-high-symbolic"); }
+#pulseaudio.medium { background-image: -gtk-icontheme("audio-volume-medium-symbolic"); }
+#pulseaudio.low { background-image: -gtk-icontheme("audio-volume-low-symbolic"); }
+#pulseaudio.muted {
+  background-image: -gtk-icontheme("audio-volume-muted-symbolic");
+  color: #706a80;
+}
+#backlight { background-image: -gtk-icontheme("display-brightness-symbolic"); }
+#custom-notification {
+  background-image: -gtk-icontheme("preferences-system-notifications-symbolic");
+}
+#custom-notification.notification {
+  background-image: -gtk-icontheme("mail-unread-symbolic");
+  color: #286983;
+}
+#custom-notification.dnd-none, #custom-notification.dnd-notification,
+#custom-notification.inhibited-none, #custom-notification.inhibited-notification,
+#custom-notification.dnd-inhibited-none, #custom-notification.dnd-inhibited-notification {
+  background-image: -gtk-icontheme("notifications-disabled-symbolic");
+  color: #963e59;
+}
+
+#clock, #pulseaudio, #backlight, #bluetooth, #workspaces button {
+  font-feature-settings: "tnum";
+}

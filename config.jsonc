@@ -1,0 +1,56 @@
+{
+  "layer": "top",
+  "height": 28,
+  "fixed-center": false,
+  "modules-left": ["niri/workspaces", "niri/window"],
+  "modules-center": [],
+  "modules-right": ["tray", "bluetooth", "mpris", "pulseaudio", "backlight", "clock", "custom/notification"],
+  "niri/workspaces": {
+    "format": "{value}",
+    "display-condition": "show-all",
+    "all-outputs": false
+  },
+  "niri/window": {"separate-outputs": true, "format": "{title}", "max-length": 36, "icon": false},
+  "mpris": {
+    "format": "{dynamic}",
+    "format-paused": "{dynamic}",
+    "dynamic-order": ["artist", "title"],
+    "dynamic-len": 32,
+    "max-length": 36
+  },
+  "tray": {"icon-size": 16, "spacing": 8},
+  "bluetooth": {
+    "format": "\u200b",
+    "format-connected": "{num_connections}",
+    "format-disabled": "\u200b",
+    "format-off": "\u200b",
+    "on-click": "ghostty -e bluetui"
+  },
+  "pulseaudio": {
+    "format": "{volume}%",
+    "format-bluetooth": "{volume}%",
+    "format-muted": "\u200b",
+    "format-bluetooth-muted": "\u200b",
+    "states": {"low": 33, "medium": 66},
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  "backlight": {
+    "device": "amdgpu_bl1",
+    "format": "{percent}%",
+    "on-scroll-up": "brightnessctl -d amdgpu_bl1 set +5%",
+    "on-scroll-down": "brightnessctl -d amdgpu_bl1 -n1 set 5%-"
+  },
+  "clock": {"format": "{:%Y-%m-%d %H:%M}", "tooltip-format": "{:%A, %d %B %Y}"},
+  "custom/notification": {
+    "format": "\u200b",
+    "return-type": "json",
+    "exec": "swaync-client -swb",
+    "restart-interval": 2,
+    "on-click": "swaync-client -t",
+    "on-click-right": "swaync-client -d",
+    "exec-on-event": false,
+    "tooltip": false
+  }
+}
