@@ -15,6 +15,7 @@
     "format": "{dynamic}",
     "format-paused": "{dynamic}",
     "dynamic-order": ["artist", "title"],
+    "title-len": 30,
     "dynamic-len": 32,
     "max-length": 36
   },
